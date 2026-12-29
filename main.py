@@ -68,18 +68,9 @@ class Test:
         try:
             while True:
                 self.getTerminalSize()
-                up, down, left, right = [False for i in range(4)]
-                if self.kb_input.hit():
-                    key = self.kb_input.getch()
-                    if ord(key) == 119: # w
-                        up = True
-                    if ord(key) == 97: # a
-                        left = True
-                    if ord(key) == 115: # s
-                        down = True
-                    if ord(key) == 100: # d
-                        right = True
-                self.move(up, down, left, right)
+                key = self.kb_input.getch()
+                self.move(up=key == "w", down=key == "s",
+                          left=key == "a", right=key == "d")
                 if self.checkIfScore():
                     self.enemy.updateEnemyState(self.terminal_size)
         except KeyboardInterrupt:
@@ -113,7 +104,7 @@ def argparser(args=sys.argv[1:]):
 if __name__ == "__main__":
     v = argparser()
     try:
-        print("Use WASD para mover!")
+        print("Use WASD ou as setas para mover!")
         test = Test(input("Insira seu nome e aperte ENTER para iniciar: "), speed=v)
     except KeyboardInterrupt:
         print("Encerrado pelo usuario!")
